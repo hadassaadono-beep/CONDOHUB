@@ -9,9 +9,10 @@ html {
 }
 
 body {
-    background-color: #809f80;
+    background-color: #121a15;
     color: #ffffff;
     font-family: "Poppins", sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 
@@ -29,43 +30,41 @@ header {
     align-items: center;
     justify-content: space-between;
 
-    padding: 30px 2%;
+    padding: 28px 5%;
 
     z-index: 10;
 }
 
-nav ul {
+.logo {
     display: flex;
+    align-items: center;
     gap: 10px;
-
-    list-style: none;
-
-    background: rgba(143, 143, 113, 0.85);
-    padding: 5px 15px;
-
-    border-radius: 12px;
-
-}
-
-nav ul li a {
-    color: #263b2b;
     text-decoration: none;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    padding: 8px 12px;
-
-    transition: 0.3s;
+    color: #ffffff;
 }
 
-nav ul li a:hover {
-    color: #6c8f6c;
+.logo svg {
+    width: 28px;
+    height: 28px;
+    color: #e8dcc4;
+    filter: drop-shadow(0 0 8px rgba(232, 220, 196, 0.35));
 }
 
 .logo h2 {
     font-size: 20px;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
 }
 
 
@@ -77,11 +76,12 @@ nav ul li a:hover {
     min-height: 100vh;
 
     background:
-        linear-gradient(
-            rgba(31, 55, 36, 0.55),
-            rgba(31, 55, 36, 0.65)
+        radial-gradient(
+            circle at center,
+            rgba(22, 34, 26, 0.45) 0%,
+            rgba(10, 16, 12, 0.85) 100%
         ),
-        url("https://s2.glbimg.com/B-1WOWTdQmacmuWryfshCrGReCo=/620x455/e.glbimg.com/og/ed/f/original/2020/04/09/jonathan-borba-2fbfary7vo8-unsplash.jpg");
+        url("https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=1920&q=85");
 
     background-size: cover;
     background-position: center;
@@ -93,26 +93,65 @@ nav ul li a:hover {
     text-align: center;
 
     padding: 100px 5%;
+    overflow: hidden;
 }
 
 .conteudo {
-    max-width: 800px;
+    max-width: 850px;
 }
 
 .conteudo h1 {
-    font-size: clamp(50px, 10vw, 110px);
-    line-height: 1;
+    font-size: clamp(50px, 10vw, 108px);
+    line-height: 1.05;
 
     font-weight: 800;
-    letter-spacing: 5px;
+    letter-spacing: 7px;
 
-    margin-bottom: 15px;
+    margin-bottom: 28px;
+}
+
+/* MOVIMENTO SUAVE NA GPU + BRILHO METÁLICO SEM TRAVAR */
+.texto-animado {
+    display: inline-block;
+    background: linear-gradient(
+        110deg,
+        #ffffff 30%,
+        #c3fcf3 48%,
+        #ffccb5 55%,
+        #ffffff 75%
+    );
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    will-change: transform, background-position;
+    animation:
+        flutuarSuave 3.5s ease-in-out infinite alternate,
+        brilhoTech 6s linear infinite;
+}
+
+@keyframes flutuarSuave {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(0, -8px, 0) scale(1.02);
+    }
+}
+
+@keyframes brilhoTech {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: -200% center;
+    }
 }
 
 .conteudo p {
     font-size: 20px;
     font-weight: 300;
-
     margin-bottom: 35px;
 }
 
@@ -135,7 +174,7 @@ button {
     border: none;
     cursor: pointer;
 
-    padding: 15px 22px;
+    padding: 15px 24px;
 
     border-radius: 10px;
 
@@ -146,8 +185,8 @@ button {
 }
 
 .botao-principal {
-    background-color: #f2e7c9;
-    color: #273c2c;
+    background-color: #e8dcc4;
+    color: #16221a;
 
     display: flex;
     align-items: center;
@@ -166,16 +205,45 @@ button {
     transform: translateY(-3px);
 }
 
+/* Botão tecnológico em vidro fosco com borda luminosa */
 .botao-secundario {
-    background-color: transparent;
-    color: white;
+    display: inline-block;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
 
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(232, 220, 196, 0.55);
+    padding: 16px 32px;
+    border-radius: 12px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .botao-secundario:hover {
-    background-color: white;
-    color: #273c2c;
+    background-color: #e8dcc4;
+    color: #121a15;
+    border-color: #e8dcc4;
+    transform: translateY(-3px);
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(232, 220, 196, 0.35);
+}
+
+header .botao-secundario {
+    padding: 10px 20px;
+    font-size: 14px;
+    white-space: nowrap;
 }
 
 
@@ -272,10 +340,10 @@ button {
 
     background:
         linear-gradient(
-            rgba(47, 73, 53, 0.85),
-            rgba(47, 73, 53, 0.85)
+            rgba(18, 26, 21, 0.88),
+            rgba(18, 26, 21, 0.88)
         ),
-        url("https://s2.glbimg.com/B-1WOWTdQmacmuWryfshCrGReCo=/620x455/e.glbimg.com/og/ed/f/original/2020/04/09/jonathan-borba-2fbfary7vo8-unsplash.jpg");
+        url("https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=1920&q=85");
 
     background-size: cover;
     background-position: center;
@@ -345,7 +413,7 @@ button {
 ========================= */
 
 footer {
-    background-color: #263b2b;
+    background-color: #121a15;
 
     text-align: center;
 
@@ -371,17 +439,12 @@ footer {
         gap: 0;
     }
 
-    nav ul li a {
-        font-size: 12px;
-        padding: 7px;
-    }
-
     .logo h2 {
         font-size: 16px;
     }
 
     .conteudo h1 {
-        letter-spacing: 2px;
+        letter-spacing: 3px;
     }
 
     .cards {
@@ -399,12 +462,8 @@ footer {
 @media (max-width: 500px) {
 
     header {
-        flex-direction: column-reverse;
-        gap: 20px;
-    }
-
-    nav ul {
-        padding: 10px;
+        flex-direction: column;
+        gap: 15px;
     }
 
     .conteudo p {
@@ -416,24 +475,8 @@ footer {
         align-items: stretch;
     }
 
-    .botoes button {
+    .botoes button,
+    .botoes .botao-secundario {
         width: 100%;
     }
-}
-.texto-animado {
-  font-size: 2rem;
-  color: #faf0e6;
-  animation: 
-    pulsar 4.0s infinite alternate;
-}
-
-@keyframes pulsar {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.1);
-    opacity: 0.7;
-  }
 }

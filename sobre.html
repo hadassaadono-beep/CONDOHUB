@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <title>Sobre Nós - Condohub</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="site2.html" class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+            </svg>
+            <h2>CONDOHUB</h2>
+        </a>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="site2.html" class="botao-sobre">
+                        <svg class="seta-voltar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Voltar ao Início</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SEÇÃO 1: SOBRE NÓS (Duas colunas + imagem grande) -->
+        <section class="secao-sobre">
+            <div class="sobre-grid">
+                <div class="conteudo-sobre">
+                    <span class="subtitulo-tag">Nossa Essência</span>
+                    <h1>Sobre o Condohub</h1>
+                    <p>
+                        O <strong>Condohub</strong> nasceu com o objetivo de transformar a gestão e a convivência em condomínios, tornando o dia a dia de moradores e síndicos muito mais prático e organizado.
+                    </p>
+                    <p>
+                        Através da nossa plataforma, você realiza reservas de áreas comuns de forma rápida, sem conflitos de horários e com total transparência, centralizando tudo o que o seu condomínio precisa em um só lugar.
+                    </p>
+
+                    <div class="botoes">
+                        <a href="site.html">
+                            <button class="botao-secundario">Fazer minha reserva</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sobre-imagem">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="Área comum moderna do Condohub">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: CARROSSEL COM SETAS -->
+        <section class="secao-carrossel">
+            <h2>Conheça Nossos Espaços</h2>
+            
+            <div class="carrossel-container">
+                <button type="button" class="seta seta-esquerda" aria-label="Imagem anterior">&#10094;</button>
+
+                <div class="carrossel-slides">
+                    <div class="slide ativo">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80" alt="Fachada moderna do condomínio">
+                        <div class="legenda">Arquitetura Moderna e Segurança 24h</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80" alt="Área da piscina">
+                        <div class="legenda">Área de Lazer e Piscina Climatizada</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Espaço gourmet e jardins">
+                        <div class="legenda">Espaço Gourmet e Jardins Integrados</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="Academia moderna">
+                        <div class="legenda">Espaço Fitness Equipado</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80" alt="Área de convivência e jardim">
+                        <div class="legenda">Áreas Verdes e Espaços de Convivência</div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Vista panorâmica do condomínio">
+                        <div class="legenda">Conforto e Organização para Todos os Moradores</div>
+                    </div>
+                </div>
+
+                <button type="button" class="seta seta-direita" aria-label="Próxima imagem">&#10095;</button>
+            </div>
+
+            <div class="indicadores">
+                <span class="ponto ativo"></span>
+                <span class="ponto"></span>
+                <span class="ponto"></span>
+                <span class="ponto"></span>
+                <span class="ponto"></span>
+                <span class="ponto"></span>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCRIPT DAS SETAS DO CARROSSEL -->
+    <script>
+        let slideAtual = 0;
+        const slides = document.querySelectorAll('.slide');
+        const pontos = document.querySelectorAll('.ponto');
+
+        function mostrarSlide(index) {
+            if (index >= slides.length) slideAtual = 0;
+            else if (index < 0) slideAtual = slides.length - 1;
+            else slideAtual = index;
+
+            slides.forEach(s => s.classList.remove('ativo'));
+            pontos.forEach(p => p.classList.remove('ativo'));
+
+            slides[slideAtual].classList.add('ativo');
+            pontos[slideAtual].classList.add('ativo');
+        }
+
+        document.querySelector('.seta-esquerda').addEventListener('click', () => mostrarSlide(slideAtual - 1));
+        document.querySelector('.seta-direita').addEventListener('click', () => mostrarSlide(slideAtual + 1));
+        pontos.forEach((ponto, i) => ponto.addEventListener('click', () => mostrarSlide(i)));
+    </script>
+
+</body>
+</html>

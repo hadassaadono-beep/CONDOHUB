@@ -1,0 +1,417 @@
+/* ================= MENU SUPERIOR ================= */
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    background-color: rgb(56, 73, 37);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #f4f6f0;
+    font-family: 'Outfit', sans-serif;
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+    color: #f4f6f0;
+}
+
+.logo h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.botao-sobre {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background-color: rgb(69, 87, 49);
+    color: #f4f6f0;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.botao-sobre .seta-voltar {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+}
+
+.botao-sobre::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.45s ease;
+    pointer-events: none;
+}
+
+.botao-sobre:hover {
+    background-color: #f4f6f0;
+    color: rgb(56, 73, 37);
+    border-color: #f4f6f0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.botao-sobre:hover .seta-voltar {
+    transform: translateX(-4px);
+}
+
+.botao-sobre:active {
+    background-color: #ffffff;
+    color: rgb(56, 73, 37);
+    border-color: #ffffff;
+    transform: scale(0.96);
+    box-shadow:
+        0 0 18px rgba(244, 246, 240, 0.9),
+        0 0 36px rgba(190, 230, 145, 0.75);
+    transition: all 0.08s ease;
+}
+
+.botao-sobre:active::after {
+    left: 140%;
+    transition: left 0.25s ease;
+}
+
+.botao-secundario {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 32px;
+    background-color: rgb(56, 73, 37);
+    color: #f4f6f0;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(56, 73, 37, 0.25);
+    transition: all 0.3s ease;
+}
+
+.botao-secundario:hover {
+    background-color: rgb(69, 87, 49);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(56, 73, 37, 0.35);
+}
+
+/* ================= SEÇÃO SOBRE NÓS ================= */
+.secao-sobre {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 50px;
+    background-color: rgba(56, 73, 37, 0.05);
+    border: 1px solid rgba(56, 73, 37, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.sobre-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.conteudo-sobre {
+    flex: 1;
+    text-align: left;
+}
+
+.subtitulo-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background-color: rgba(56, 73, 37, 0.12);
+    color: rgb(56, 73, 37);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.conteudo-sobre h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.85rem;
+    font-weight: 800;
+    color: rgb(42, 56, 27);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin: 0 0 16px 0;
+}
+
+.conteudo-sobre h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background-color: rgb(69, 87, 49);
+    margin: 14px 0 24px 0;
+    border-radius: 2px;
+}
+
+.conteudo-sobre p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 400;
+    color: #333a2f;
+    line-height: 1.85;
+    margin-bottom: 20px;
+}
+
+.conteudo-sobre strong {
+    font-weight: 700;
+    color: rgb(56, 73, 37);
+}
+
+.conteudo-sobre .botoes {
+    margin-top: 28px;
+}
+
+.sobre-imagem {
+    flex: 1;
+    height: 440px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(56, 73, 37, 0.2);
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.sobre-imagem:hover img {
+    transform: scale(1.03);
+}
+
+/* ================= SEÇÃO CARROSSEL ================= */
+.secao-carrossel {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0;
+    text-align: center;
+}
+
+.secao-carrossel h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: rgb(42, 56, 27);
+    margin-bottom: 28px;
+}
+
+.carrossel-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(56, 73, 37, 0.2);
+}
+
+.carrossel-slides,
+.slide {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    display: none;
+    position: relative;
+    animation: fadeSlide 0.5s ease-in-out;
+}
+
+.slide.ativo {
+    display: block;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 28px 24px;
+    background: linear-gradient(transparent, rgba(34, 45, 22, 0.92));
+    color: #f4f6f0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    text-align: left;
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(56, 73, 37, 0.88);
+    color: #f4f6f0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 999;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.seta:hover {
+    background-color: #f4f6f0;
+    color: rgb(56, 73, 37);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.seta-esquerda { left: 20px; }
+.seta-direita { right: 20px; }
+
+.indicadores {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ponto {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(56, 73, 37, 0.3);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ponto.ativo {
+    background-color: rgb(56, 73, 37);
+    transform: scale(1.25);
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* ================= RESPONSIVO (CELULAR) ================= */
+@media (max-width: 900px) {
+    header {
+        padding: 16px 20px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .botao-sobre {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .secao-sobre {
+        padding: 36px 24px;
+        margin: 30px 16px;
+    }
+
+    .sobre-grid {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .conteudo-sobre {
+        text-align: center;
+    }
+
+    .conteudo-sobre h1 {
+        font-size: 2.2rem;
+    }
+
+    .conteudo-sobre h1::after {
+        margin: 14px auto 24px;
+    }
+
+    .sobre-imagem {
+        width: 100%;
+        height: 320px;
+    }
+
+    .secao-carrossel {
+        padding: 0 16px;
+    }
+
+    .carrossel-container {
+        height: 360px;
+    }
+
+    .seta {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}

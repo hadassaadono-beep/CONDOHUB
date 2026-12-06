@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>CONDOHUB - Áreas Disponíveis</title>
+
+    <style>
+        :root {
+            --primaria: #18181b;
+            --destaque: #b45309;
+            --destaque-hover: #92400e;
+            --fundo-pagina: #f4f4f5;
+            --fundo-card: rgba(255, 255, 255, 0.96);
+            --borda: rgba(228, 228, 231, 0.9);
+            --texto: #27272a;
+            --texto-suave: #71717a;
+            --verde: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--texto);
+            background-color: var(--fundo-pagina);
+            background-image: linear-gradient(rgba(15, 15, 20, 0.65), rgba(15, 15, 20, 0.75)),
+                url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px 5%;
+            border-bottom: 1px solid var(--borda);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--primaria);
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            color: var(--destaque);
+        }
+
+        .logo span {
+            color: var(--destaque);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .botao-nav {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primaria);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .botao-nav:hover,
+        .botao-nav.ativo-nav {
+            background: var(--destaque);
+            transform: translateY(-1px);
+        }
+
+        main {
+            width: 92%;
+            max-width: 1150px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .caixa {
+            background: var(--fundo-card);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--borda);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .subtitulo-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .caixa h1,
+        .caixa h2 {
+            color: var(--primaria);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .descricao-secao {
+            color: var(--texto-suave);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        /* =========================================================
+           CARROSSEL UNIFICADO DE ÁREAS
+           ========================================================= */
+        .carrossel-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .carrossel-controles-setas {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-seta-carrossel {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid #d4d4d8;
+            background: #ffffff;
+            color: var(--primaria);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-seta-carrossel:hover {
+            background: var(--primaria);
+            color: #ffffff;
+            border-color: var(--primaria);
+        }
+
+        .contador-slide {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--texto-suave);
+            min-width: 52px;
+            text-align: center;
+        }
+
+        .botoes-carrossel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-espaco {
+            padding: 14px 16px;
+            border: 1px solid #e4e4e7;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--primaria);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-espaco small {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--destaque);
+        }
+
+        .btn-espaco:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+        }
+
+        .btn-espaco.ativo {
+            background: var(--primaria);
+            color: #ffffff;
+            border-color: var(--primaria);
+        }
+
+        .btn-espaco.ativo small {
+            color: #fde68a;
+        }
+
+        .carrossel-janela {
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .carrossel-trilho {
+            display: flex;
+            transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 100%;
+        }
+
+        .carrossel-slide {
+            min-width: 100%;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .slide-imagem-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+        }
+
+        .foto-espaco {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-overlay-titulo {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 28px 22px;
+            background: linear-gradient(to top, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.35) 60%, transparent 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .slide-overlay-titulo h2 {
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 2px;
+        }
+
+        .slide-overlay-titulo p {
+            color: #e4e4e7;
+            font-size: 14px;
+        }
+
+        .ficha-resumo {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 18px 22px;
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ficha-item span {
+            display: block;
+            font-size: 12px;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 600;
+        }
+
+        .ficha-item strong {
+            font-size: 15px;
+            color: var(--primaria);
+            font-weight: 700;
+        }
+
+        .detalhes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .coluna-detalhe h3 {
+            color: var(--destaque);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .coluna-detalhe ul {
+            padding-left: 20px;
+            color: #3f3f46;
+        }
+
+        .coluna-detalhe li {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .botao-acao-espaco {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primaria);
+            color: #ffffff;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .botao-acao-espaco:hover {
+            background: var(--destaque);
+        }
+
+        /* =========================================================
+           INDICADORES DO CARROSSEL MAIORES E MAIS VISÍVEIS
+           ========================================================= */
+        .indicadores-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .dot-btn {
+            width: 15px;
+            height: 15px;
+            border-radius: 999px;
+            border: 2px solid #cbd5e1;
+            background: #e2e8f0;
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .dot-btn:hover {
+            border-color: var(--destaque);
+            background: #fde68a;
+        }
+
+        .dot-btn.ativo {
+            width: 46px;
+            background: var(--destaque);
+            border-color: var(--destaque);
+        }
+
+        /* =========================================================
+           FAIXA DE REFEIÇÃO OPCIONAL (PALETA GRAFITE & DOURADO/ÂMBAR)
+           ========================================================= */
+        .aviso-infantil {
+            margin-top: 28px;
+            padding: 26px 30px;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            border: 1px solid rgba(180, 83, 9, 0.45);
+            border-left: 6px solid var(--destaque);
+            border-radius: 20px;
+            box-shadow: 0 14px 32px rgba(24, 24, 27, 0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .aviso-infantil-titulo {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fde68a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .aviso-infantil-valores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card-faixa-refeicao {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(253, 230, 138, 0.22);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-faixa-refeicao span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #d4d4d8;
+        }
+
+        .card-faixa-refeicao strong {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        /* SIMULADOR DE CUSTOS */
+        .kpis-custos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .kpi-card span {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--texto-suave);
+            margin-bottom: 6px;
+        }
+
+        .kpi-card strong {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primaria);
+        }
+
+        .kpi-card.destaque-total {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .kpi-card.destaque-total strong {
+            color: var(--destaque);
+        }
+
+        .kpi-card.destaque-pessoa {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .kpi-card.destaque-pessoa strong {
+            color: var(--verde);
+        }
+
+        .planejamento-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .tabela-wrapper {
+            overflow-x: auto;
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+        }
+
+        .tabela-custos {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        .tabela-custos th {
+            background: #fafafa;
+            color: var(--primaria);
+            font-weight: 700;
+            padding: 14px 16px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+
+        .tabela-custos td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f4f4f5;
+            color: #3f3f46;
+        }
+
+        .box-divisao {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primaria);
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d4d4d8;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            background: #ffffff;
+        }
+
+        .barra-proporcao {
+            width: 100%;
+            height: 12px;
+            background: #e4e4e7;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .barra-espaco {
+            background: var(--primaria);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .barra-extras {
+            background: var(--destaque);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .legenda-barra {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--texto-suave);
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .botoes-carrossel { grid-template-columns: repeat(2, 1fr); }
+            .detalhes-grid, .ficha-resumo, .kpis-custos, .planejamento-grid { grid-template-columns: 1fr; }
+            .foto-espaco { height: 290px; }
+        }
+
+        @media (max-width: 800px) {
+            .aviso-infantil-valores { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .caixa { padding: 24px; border-radius: 18px; }
+            .botoes-carrossel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="site2.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+                </svg>
+                <div>CONDO<span>HUB</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="inicio.html" class="botao-nav ativo-nav">Áreas Disponíveis</a></li>
+                <li><a href="reserva.html" class="botao-nav">Fazer Reserva</a></li>
+                <li><a href="pagamento.html" class="botao-nav">Pagamento</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- CARROSSEL UNIFICADO: SELEÇÃO + DETALHES + BOTÃO DE AGENDAMENTO -->
+        <section class="caixa">
+            <div class="carrossel-topo">
+                <div>
+                    <span class="subtitulo-tag">Áreas Comuns</span>
+                    <h1>Áreas disponíveis</h1>
+                    <p class="descricao-secao" style="margin-bottom: 0;">Navegue pelo carrossel ou clique em um espaço para conferir fotos, valores fixos e agendar.</p>
+                </div>
+
+                <div class="carrossel-controles-setas">
+                    <button type="button" class="btn-seta-carrossel" onclick="mudarSlide(-1)" aria-label="Espaço anterior">←</button>
+                    <span class="contador-slide" id="contador-slide">1 / 4</span>
+                    <button type="button" class="btn-seta-carrossel" onclick="mudarSlide(1)" aria-label="Próximo espaço">→</button>
+                </div>
+            </div>
+
+            <!-- Botões/abas sincronizados com o carrossel -->
+            <div class="botoes-carrossel">
+                <button type="button" class="btn-espaco ativo" onclick="irParaSlide(0)">
+                    <span>Salão de Festas</span>
+                    <small>R$ 2.500,00 / diária</small>
+                </button>
+                <button type="button" class="btn-espaco" onclick="irParaSlide(1)">
+                    <span>Área Gourmet</span>
+                    <small>R$ 120,00 / turno</small>
+                </button>
+                <button type="button" class="btn-espaco" onclick="irParaSlide(2)">
+                    <span>Quadra Esportiva</span>
+                    <small>R$ 80,00 / turno</small>
+                </button>
+                <button type="button" class="btn-espaco" onclick="irParaSlide(3)">
+                    <span>Espaço Piscina</span>
+                    <small>R$ 150,00 / turno</small>
+                </button>
+            </div>
+
+            <!-- Janela e trilho dos slides -->
+            <div class="carrossel-janela">
+                <div class="carrossel-trilho" id="carrossel-trilho">
+
+                    <!-- SLIDE 1: SALÃO DE FESTAS -->
+                    <article class="carrossel-slide">
+                        <div class="slide-imagem-wrapper">
+                            <img src="https://blog.vitoriahoteis.com.br/wp-content/uploads/2024/11/WhatsApp-Image-2025-03-10-at-09.18.29_8_11zon-scaled.webp" alt="Salão de Festas" class="foto-espaco">
+                            <div class="slide-overlay-titulo">
+                                <div>
+                                    <span class="subtitulo-tag" style="margin-bottom: 6px;">Eventos & Celebrações</span>
+                                    <h2>Salão de Festas</h2>
+                                    <p>Capacidade para até 150 convidados • Tarifa fixa de R$ 2.500,00</p>
+                                </div>
+                                <a href="reserva.html?espaco=Salão%20de%20Festas" class="botao-acao-espaco">Agendar Salão de Festas →</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-resumo">
+                            <div class="ficha-item"><span>Aluguel</span><strong>Todos os dias - diária</strong></div>
+                            <div class="ficha-item"><span>Capacidade</span><strong>150 pessoas</strong></div>
+                            <div class="ficha-item"><span>Disponibilidade</span><strong>Período Integral (Diária)</strong></div>
+                            <div class="ficha-item"><span>Valor da Reserva</span><strong>R$ 2.500,00 (fixo)</strong></div>
+                        </div>
+
+                        <div class="detalhes-grid">
+                            <div class="coluna-detalhe">
+                                <h3>O que está incluso:</h3>
+                                <ul>
+                                    <li>30 mesas (5 lugares) e 150 cadeiras</li>
+                                    <li>Cozinha de apoio, 1 geladeira e 1 freezer</li>
+                                    <li>150 jogos completos de talheres, pratos, copos e taças</li>
+                                    <li>Dois banheiros e sistema de som</li>
+                                </ul>
+                            </div>
+                            <div class="coluna-detalhe">
+                                <h3>Regras:</h3>
+                                <ul>
+                                    <li>Respeitar o horário reservado e o limite de 150 convidados.</li>
+                                    <li>Manter o ambiente limpo e evitar som excessivo após as 22h.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 2: ÁREA GOURMET -->
+                    <article class="carrossel-slide">
+                        <div class="slide-imagem-wrapper">
+                            <img src="https://blog.agmar.com.br/wp-content/uploads/2019/12/g_plugdados-galeria-edificio-yora-cabecalho_shape3-2-1024x384.jpeg" alt="Área Gourmet" class="foto-espaco">
+                            <div class="slide-overlay-titulo">
+                                <div>
+                                    <span class="subtitulo-tag" style="margin-bottom: 6px;">Churrasco & Confraternização</span>
+                                    <h2>Área Gourmet</h2>
+                                    <p>Capacidade para até 30 convidados • Tarifa fixa de R$ 120,00</p>
+                                </div>
+                                <a href="reserva.html?espaco=Área%20Gourmet" class="botao-acao-espaco">Agendar Área Gourmet →</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-resumo">
+                            <div class="ficha-item"><span>Aluguel</span><strong>Por turno de 4h</strong></div>
+                            <div class="ficha-item"><span>Capacidade</span><strong>30 pessoas</strong></div>
+                            <div class="ficha-item"><span>Disponibilidade</span><strong>Manhã, Tarde ou Noite</strong></div>
+                            <div class="ficha-item"><span>Valor da Reserva</span><strong>R$ 120,00 (fixo)</strong></div>
+                        </div>
+
+                        <div class="detalhes-grid">
+                            <div class="coluna-detalhe">
+                                <h3>O que está incluso:</h3>
+                                <ul>
+                                    <li>Churrasqueira a carvão com grelhas e bancada com pia</li>
+                                    <li>6 mesas com 24 cadeiras, cervejeira e freezer</li>
+                                </ul>
+                            </div>
+                            <div class="coluna-detalhe">
+                                <h3>Regras:</h3>
+                                <ul>
+                                    <li>Entregar a grelha limpa e respeitar o limite de 30 convidados.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 3: QUADRA ESPORTIVA -->
+                    <article class="carrossel-slide">
+                        <div class="slide-imagem-wrapper">
+                            <img src="https://mvredes.com.br/assets/court-D969ffqI.jpg" alt="Quadra Esportiva" class="foto-espaco">
+                            <div class="slide-overlay-titulo">
+                                <div>
+                                    <span class="subtitulo-tag" style="margin-bottom: 6px;">Esporte & Lazer</span>
+                                    <h2>Quadra Esportiva</h2>
+                                    <p>Capacidade para até 40 pessoas • Tarifa fixa de R$ 80,00</p>
+                                </div>
+                                <a href="reserva.html?espaco=Quadra%20Esportiva" class="botao-acao-espaco">Agendar Quadra Esportiva →</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-resumo">
+                            <div class="ficha-item"><span>Aluguel</span><strong>Por turno de 5h</strong></div>
+                            <div class="ficha-item"><span>Capacidade</span><strong>40 pessoas</strong></div>
+                            <div class="ficha-item"><span>Disponibilidade</span><strong>Manhã, Tarde ou Noite</strong></div>
+                            <div class="ficha-item"><span>Valor da Reserva</span><strong>R$ 80,00 (fixo)</strong></div>
+                        </div>
+
+                        <div class="detalhes-grid">
+                            <div class="coluna-detalhe">
+                                <h3>O que está incluso:</h3>
+                                <ul>
+                                    <li>Quadra poliesportiva demarcada com iluminação em LED</li>
+                                    <li>Redes, traves, tabelas e vestiários de apoio</li>
+                                </ul>
+                            </div>
+                            <div class="coluna-detalhe">
+                                <h3>Regras:</h3>
+                                <ul>
+                                    <li>Tarifa única fixa por turno, independente da quantidade de jogadores (até 40 pessoas).</li>
+                                    <li>Uso obrigatório de tênis adequado para quadra.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 4: ESPAÇO PISCINA -->
+                    <article class="carrossel-slide">
+                        <div class="slide-imagem-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80" alt="Espaço Piscina" class="foto-espaco">
+                            <div class="slide-overlay-titulo">
+                                <div>
+                                    <span class="subtitulo-tag" style="margin-bottom: 6px;">Lazer & Verão</span>
+                                    <h2>Espaço Piscina</h2>
+                                    <p>Capacidade para até 50 convidados • Tarifa fixa de R$ 150,00</p>
+                                </div>
+                                <a href="reserva.html?espaco=Espaço%20Piscina" class="botao-acao-espaco">Agendar Espaço Piscina →</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-resumo">
+                            <div class="ficha-item"><span>Aluguel</span><strong>Por turno de 4h</strong></div>
+                            <div class="ficha-item"><span>Capacidade</span><strong>50 pessoas</strong></div>
+                            <div class="ficha-item"><span>Disponibilidade</span><strong>Manhã ou Tarde</strong></div>
+                            <div class="ficha-item"><span>Valor da Reserva</span><strong>R$ 150,00 (fixo)</strong></div>
+                        </div>
+
+                        <div class="detalhes-grid">
+                            <div class="coluna-detalhe">
+                                <h3>O que está incluso:</h3>
+                                <ul>
+                                    <li>Piscina adulto e infantil, espreguiçadeiras e guarda-sóis</li>
+                                    <li>Duchas externas, vestiários e deck molhado</li>
+                                </ul>
+                            </div>
+                            <div class="coluna-detalhe">
+                                <h3>Regras:</h3>
+                                <ul>
+                                    <li>Tarifa única fixa por turno para até 50 convidados.</li>
+                                    <li>Menores de 12 anos devem estar acompanhados por um responsável.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- Bolinhas indicadoras do carrossel (grandes e destacadas) -->
+            <div class="indicadores-dots">
+                <button type="button" class="dot-btn ativo" onclick="irParaSlide(0)" aria-label="Slide 1"></button>
+                <button type="button" class="dot-btn" onclick="irParaSlide(1)" aria-label="Slide 2"></button>
+                <button type="button" class="dot-btn" onclick="irParaSlide(2)" aria-label="Slide 3"></button>
+                <button type="button" class="dot-btn" onclick="irParaSlide(3)" aria-label="Slide 4"></button>
+            </div>
+
+            <!-- Faixa de Refeição Opcional (Paleta Grafite & Dourado/Âmbar) -->
+            <div class="aviso-infantil">
+                <div class="aviso-infantil-titulo">
+                     Refeição Opcional (Por Participante)
+                </div>
+                <div class="aviso-infantil-valores">
+                    <div class="card-faixa-refeicao">
+                        <span>Adultos (+13 anos)</span>
+                        <strong>R$ 70,00</strong>
+                    </div>
+                    <div class="card-faixa-refeicao">
+                        <span>De 5 a 12 anos</span>
+                        <strong>R$ 35,00 (50% OFF)</strong>
+                    </div>
+                    <div class="card-faixa-refeicao">
+                        <span>Até 4 anos</span>
+                        <strong>Grátis (Isento)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULADOR DE CUSTOS -->
+        <section class="caixa">
+            <span class="subtitulo-tag">Organização Financeira</span>
+            <h2>Simulador de Custos do Evento</h2>
+            <p class="descricao-secao">Todos os espaços possuem tarifa fixa. Simule abaixo o valor do espaço somado à refeição opcional.</p>
+
+            <div class="kpis-custos">
+                <div class="kpi-card">
+                    <span>Taxa Fixa do Espaço</span>
+                    <strong id="kpi-espaco">R$ 2.500,00</strong>
+                </div>
+                <div class="kpi-card destaque-total">
+                    <span>Gasto Total Planejado</span>
+                    <strong id="kpi-total-geral">R$ 3.690,00</strong>
+                </div>
+                <div class="kpi-card destaque-pessoa">
+                    <span>Média por Pagante</span>
+                    <strong id="kpi-por-pessoa">R$ 217,06</strong>
+                </div>
+            </div>
+
+            <div class="planejamento-grid">
+                <div class="tabela-wrapper">
+                    <table class="tabela-custos">
+                        <thead>
+                            <tr>
+                                <th>Categoria de Gasto</th>
+                                <th>Regra / Observação</th>
+                                <th>Valor (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Locação do Espaço</strong></td>
+                                <td id="desc-espaco-plan">Salão de Festas (Tarifa fixa)</td>
+                                <td><strong id="valor-espaco-plan">R$ 2.500,00</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Refeição por Pessoa</strong></td>
+                                <td>R$ 70,00 adulto | R$ 35,00 (5-12 anos) | Isento (0-4)</td>
+                                <td><strong id="valor-refeicao-plan">R$ 1.190,00</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="box-divisao">
+                    <h3>Simular Participantes</h3>
+                    <div class="campo-grupo">
+                        <label for="sim-espaco">Espaço para simular:</label>
+                        <select id="sim-espaco" onchange="simularCustos()">
+                            <option value="Salão de Festas">Salão de Festas (R$ 2.500,00 fixo)</option>
+                            <option value="Área Gourmet">Área Gourmet (R$ 120,00 fixo)</option>
+                            <option value="Quadra Esportiva">Quadra Esportiva (R$ 80,00 fixo)</option>
+                            <option value="Espaço Piscina">Espaço Piscina (R$ 150,00 fixo)</option>
+                        </select>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="plan-adultos">Adultos (+13 anos):</label>
+                        <input type="number" id="plan-adultos" value="15" min="0" max="150" oninput="simularCustos()">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="plan-criancas-meia">Crianças de 5 a 12 anos (50% desc. refeição):</label>
+                        <input type="number" id="plan-criancas-meia" value="4" min="0" max="150" oninput="simularCustos()">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="plan-criancas-gratis">Crianças até 4 anos (Isentas):</label>
+                        <input type="number" id="plan-criancas-gratis" value="1" min="0" max="150" oninput="simularCustos()">
+                    </div>
+
+                    <div>
+                        <div class="legenda-barra" style="margin-bottom: 6px;">
+                            <span id="perc-espaco-label">Espaço: 68%</span>
+                            <span id="perc-extras-label">Refeição: 32%</span>
+                        </div>
+                        <div class="barra-proporcao">
+                            <div class="barra-espaco" id="barra-espaco" style="width: 68%;"></div>
+                            <div class="barra-extras" id="barra-extras" style="width: 32%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const tabelaPrecos = {
+            "Salão de Festas": { valor: 2500 },
+            "Área Gourmet": { valor: 120 },
+            "Quadra Esportiva": { valor: 80 },
+            "Espaço Piscina": { valor: 150 }
+        };
+
+        let slideAtual = 0;
+        const totalSlides = 4;
+
+        function irParaSlide(indice) {
+            if (indice < 0) indice = totalSlides - 1;
+            if (indice >= totalSlides) indice = 0;
+            slideAtual = indice;
+
+            const trilho = document.getElementById("carrossel-trilho");
+            trilho.style.transform = `translateX(-${slideAtual * 100}%)`;
+
+            document.querySelectorAll(".btn-espaco").forEach((btn, i) => {
+                btn.classList.toggle("ativo", i === slideAtual);
+            });
+
+            document.querySelectorAll(".dot-btn").forEach((dot, i) => {
+                dot.classList.toggle("ativo", i === slideAtual);
+            });
+
+            document.getElementById("contador-slide").textContent = `${slideAtual + 1} / ${totalSlides}`;
+        }
+
+        function mudarSlide(direcao) {
+            irParaSlide(slideAtual + direcao);
+        }
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function simularCustos() {
+            const espaco = document.getElementById("sim-espaco").value;
+            const info = tabelaPrecos[espaco];
+            const adultos = Math.max(0, parseInt(document.getElementById("plan-adultos").value) || 0);
+            const meia = Math.max(0, parseInt(document.getElementById("plan-criancas-meia").value) || 0);
+
+            const valorEspaco = info.valor;
+            const valorRefeicao = (adultos * 70) + (meia * 35);
+            const totalGeral = valorEspaco + valorRefeicao;
+            const pagantes = adultos + (meia * 0.5);
+            const mediaPessoa = pagantes > 0 ? totalGeral / pagantes : totalGeral;
+
+            document.getElementById("kpi-espaco").textContent = formatarMoeda(valorEspaco);
+            document.getElementById("kpi-total-geral").textContent = formatarMoeda(totalGeral);
+            document.getElementById("kpi-por-pessoa").textContent = formatarMoeda(mediaPessoa);
+
+            document.getElementById("desc-espaco-plan").textContent = `${espaco} (Tarifa fixa)`;
+            document.getElementById("valor-espaco-plan").textContent = formatarMoeda(valorEspaco);
+            document.getElementById("valor-refeicao-plan").textContent = formatarMoeda(valorRefeicao);
+
+            const percEspaco = totalGeral > 0 ? Math.round((valorEspaco / totalGeral) * 100) : 0;
+            const percRefeicao = 100 - percEspaco;
+            document.getElementById("perc-espaco-label").textContent = `Espaço: ${percEspaco}%`;
+            document.getElementById("perc-extras-label").textContent = `Refeição: ${percRefeicao}%`;
+            document.getElementById("barra-espaco").style.width = `${percEspaco}%`;
+            document.getElementById("barra-extras").style.width = `${percRefeicao}%`;
+        }
+
+        simularCustos();
+    </script>
+</body>
+
+</html>
